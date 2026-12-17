@@ -1,0 +1,117 @@
+.auth {
+    max-width: 520px;
+}
+
+.tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin: var(--space-5) 0 var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-ink);
+}
+
+.tabs__tab {
+    position: relative;
+    padding: var(--space-2) var(--space-4);
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.tabs__tab::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--space-2) 0;
+    height: 6px;
+    background-color: var(--color-marker);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-marker);
+}
+
+.tabs__tab:hover {
+    color: var(--color-ink);
+}
+
+.tabs__tab[aria-selected="true"] {
+    color: var(--color-ink);
+}
+
+.tabs__tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+}
+
+.form {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.field {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.field[hidden] {
+    display: none;
+}
+
+.field__label {
+    font-weight: 600;
+}
+
+.field__input {
+    width: 100%;
+    padding: var(--space-3);
+    font: inherit;
+    color: var(--color-ink);
+    background-color: var(--color-sheet);
+    border: var(--border-width) solid var(--color-ink-soft);
+    border-radius: var(--radius-control);
+    transition: border-color var(--transition-fast);
+}
+
+.field__input::placeholder,
+.chat__input::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 0.8;
+}
+
+.field__input:hover {
+    border-color: var(--color-ink);
+}
+
+.field__input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
+}
+
+.field__hint {
+    font-size: var(--font-size-small);
+    color: var(--color-ink-soft);
+}
+
+.field__error,
+.form__error {
+    min-height: 1.4em;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--color-danger);
+}
+
+.field__error:empty,
+.form__error:empty {
+    min-height: 0;
+}
+
+.notice {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-notice-soft);
+    border-left: 6px solid var(--color-marker);
+    border-radius: var(--radius-tag);
+}
+
+.notice[hidden] {
+    display: none;
+}

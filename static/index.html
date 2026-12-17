@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Шпаргалки по фронтенду и бэкенду с ботом поддержки: HTML, CSS, JavaScript, HTTP, SQL, FastAPI.">
+    <title>Шпаргалки: бот поддержки по вебу</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2a5c'/%3E%3Cpath d='M12 9 5 16l7 7M20 9l7 7-7 7' fill='none' stroke='%23ffe27a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="/">Шпаргалки</a>
+        <p class="topbar__tagline">Бот поддержки по фронтенду и бэкенду</p>
+        <div class="topbar__actions">
+            <button id="theme-toggle" class="icon-button" type="button" aria-pressed="false" aria-label="Тёмная тема">
+                <svg class="icon-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path>
+                </svg>
+            </button>
+            <div id="user-panel" class="user-panel" hidden>
+                <span id="user-name" class="user-panel__name"></span>
+                <button id="logout-button" class="button button--ghost button--small" type="button">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="layout">
+        <aside class="topics" aria-labelledby="topics-title">
+            <h2 id="topics-title" class="topics__title">Темы шпаргалки</h2>
+            <p class="topics__hint">Нажмите на тему, и бот ответит в чате.</p>
+            <div id="topics-list" class="topics__list"></div>
+        </aside>
+
+        <section class="stage">
+            <section id="auth-view" class="sheet auth" aria-labelledby="auth-title">
+                <h1 id="auth-title" class="sheet__title">Войдите, чтобы спрашивать бота</h1>
+                <p id="auth-lead" class="sheet__lead">Аккаунт нужен, чтобы история ваших диалогов хранилась только у вас.</p>
+
+                <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+                    <button id="tab-login" class="tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="login">Вход</button>
+                    <button id="tab-register" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="register" tabindex="-1">Регистрация</button>
+                </div>
+
+                <form id="auth-form" class="form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+                    <p id="auth-notice" class="notice" role="status" hidden></p>
+
+                    <div class="field">
+                        <label class="field__label" for="auth-username">Имя пользователя</label>
+                        <input id="auth-username" class="field__input" name="username" type="text" autocomplete="username" maxlength="32" spellcheck="false" autocapitalize="none" aria-describedby="auth-username-hint auth-username-error">
+                        <p id="auth-username-hint" class="field__hint">3–32 символа: латинские буквы, цифры и знак _</p>
+                        <p id="auth-username-error" class="field__error" role="alert"></p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="auth-password">Пароль</label>
+                        <input id="auth-password" class="field__input" name="password" type="password" autocomplete="current-password" aria-describedby="auth-password-hint auth-password-error">
+                        <p id="auth-password-hint" class="field__hint">Не короче 8 символов</p>
+                        <p id="auth-password-error" class="field__error" role="alert"></p>
+                    </div>
+
+                    <div id="auth-confirmation-field" class="field" hidden>
+                        <label class="field__label" for="auth-confirmation">Повторите пароль</label>
+                        <input id="auth-confirmation" class="field__input" name="confirmation" type="password" autocomplete="new-password" aria-describedby="auth-confirmation-error">
+                        <p id="auth-confirmation-error" class="field__error" role="alert"></p>
+                    </div>
+
+                    <p id="auth-form-error" class="form__error" role="alert"></p>
+                    <button id="auth-submit" class="button" type="submit">Войти</button>
+                </form>
+            </section>
+
+            <section id="chat-view" class="sheet chat" aria-labelledby="chat-title" hidden>
+                <header class="chat__head">
+                    <div>
+                        <h1 id="chat-title" class="sheet__title">Бот поддержки</h1>
+                        <p class="chat__subtitle">Спросите про HTML, CSS, JavaScript, HTTP, SQL или FastAPI</p>
+                    </div>
+                    <button id="clear-chat" class="button button--ghost button--small" type="button">Очистить чат</button>
+                </header>
+
+                <div id="chat-messages" class="chat__messages" role="log" aria-live="polite" aria-label="Диалог с ботом" tabindex="0"></div>
+
+                <p id="chat-error" class="chat__error" role="alert" hidden></p>
+
+                <form id="chat-form" class="chat__form" novalidate>
+                    <label class="visually-hidden" for="chat-input">Сообщение боту</label>
+                    <input id="chat-input" class="chat__input" type="text" maxlength="1000" autocomplete="off" placeholder="Например: что такое flexbox">
+                    <button id="chat-send" class="button" type="submit">Отправить</button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Учебный проект: FastAPI, PostgreSQL, JavaScript-модули. Документация API: <a href="/docs">/docs</a></p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

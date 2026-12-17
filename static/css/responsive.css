@@ -1,0 +1,67 @@
+@media (max-width: 960px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-5);
+    }
+
+    .stage {
+        order: 1;
+    }
+
+    .topics {
+        order: 2;
+        position: static;
+    }
+
+    .topbar__tagline {
+        display: none;
+    }
+
+    .auth {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    :root {
+        --chat-height: min(60vh, 520px);
+        --margin-line-offset: 10px;
+    }
+
+    .topbar {
+        padding-right: var(--space-4);
+        padding-left: calc(var(--margin-line-offset) + var(--space-4));
+    }
+
+    .layout,
+    .footer {
+        padding-right: var(--space-4);
+        padding-left: calc(var(--margin-line-offset) + var(--space-4));
+    }
+
+    .sheet {
+        padding: var(--space-4);
+    }
+
+    .chat__head {
+        flex-direction: column;
+    }
+
+    .chat__form {
+        flex-direction: column;
+    }
+
+    .message {
+        max-width: 96%;
+    }
+
+    .user-panel__name {
+        display: none;
+    }
+}
+
+@media (hover: none) {
+    .chip::before {
+        transition: none;
+    }
+}

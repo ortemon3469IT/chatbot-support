@@ -1,0 +1,194 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-body);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+        linear-gradient(var(--color-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 auto 0 var(--margin-line-offset);
+    width: var(--border-width);
+    background-color: var(--color-margin);
+    pointer-events: none;
+}
+
+::selection {
+    background-color: var(--color-marker);
+    color: var(--color-on-marker);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: var(--border-width);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    background-color: var(--color-marker);
+    color: var(--color-on-marker);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-marker);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-ink);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -4rem;
+    z-index: 10;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-ink);
+    color: var(--color-on-ink);
+    border-radius: var(--radius-control);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-on-ink);
+    background-color: var(--color-ink);
+    border: var(--border-width) solid var(--color-ink);
+    border-radius: var(--radius-control);
+    box-shadow: 2px 3px 0 var(--color-marker);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.button:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 4px 0 var(--color-marker);
+}
+
+.button:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 var(--color-marker);
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.button--ghost {
+    color: var(--color-ink);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.button--ghost:hover:not(:disabled) {
+    background-color: var(--color-marker);
+    color: var(--color-on-marker);
+    box-shadow: none;
+}
+
+.button--small {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-small);
+}
+
+.button[aria-busy="true"]::after {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border: var(--border-width) solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--color-ink);
+    background-color: var(--color-sheet);
+    border: var(--border-width) solid var(--color-ink);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.icon-button:hover {
+    background-color: var(--color-marker);
+    color: var(--color-on-marker);
+}
+
+.icon-button__icon {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
